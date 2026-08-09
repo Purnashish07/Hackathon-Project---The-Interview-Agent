@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start Interview - AI Interview Agent</title>
+ <link rel="stylesheet" href="style.css">
+</head>
+<body>
+     <!-- Interview Setup -->
+
+    <section class="interview-setup">
+
+        <div class="setup-box">
+
+            <div class="setup-heading">
+                <h1>Start Your AI Interview</h1>
+
+                <p>
+                    Enter your details below and get ready
+                    for your technical interview.
+                </p>
+            </div>
+
+            <form id="interviewForm">
+
+                <div class="input-group">
+                    <label>Your Name</label>
+                    <input type="text" id="candidateName" placeholder="Enter your name">
+                </div>
+
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" id="candidateEmail" placeholder="Enter your email">
+                </div>
+
+                <div class="input-group">
+                    <label>Interview Role</label>
+
+                    <select id="candidateRole">
+                        <option value="">Select your role</option>
+                        <option>Frontend Developer</option>
+                        <option>Backend Developer</option>
+                        <option>Full Stack Developer</option>
+                        <option>Python Developer</option>
+                        <option>Software Developer</option>
+                    </select>
+
+                </div>
+
+                <div class="input-group">
+                    <label>Experience Level</label>
+
+                    <select id="experienceLevel">
+                        <option value="">Select experience</option>
+                        <option>Student</option>
+                        <option>Fresher</option>
+                        <option>0 - 1 Year</option>
+                        <option>1 - 3 Years</option>
+                        <option>3+ Years</option>
+                    </select>
+
+                </div>
+
+                <div class="input-group">
+                    <label>Skills</label>
+
+                    <input
+                        type="text" id="candidateSkills"
+                        placeholder="Example: HTML, CSS, JavaScript">
+
+                </div>
+
+                <button type="submit" class="start-interview-btn">
+                    Start Interview
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+
+
+<script>
+const form = document.getElementById("interviewForm");
+const API_BASE = 'http://127.0.0.1:3000/api/interview';
+
+function showError(message) {
+    alert(message || 'Something went wrong. Please try again.');
+}
+
+async function startInterview(data) {
+    const response = await fetch(`${API_BASE}/start`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+    });
+
+    if (!response.ok) {
+        const body = await response.json().catch(() => ({}));
+        throw new Error(body.error || 'Unable to start interview.');
+    }
+
+    return response.json();
+}
+
+form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("candidateName").value.trim();
+    const email = document.getElementById("candidateEmail").value.trim();
+    const role = document.getElementById("candidateRole").value;
+    const experience = document.getElementById("experienceLevel").value;
+    const skills = document.getElementById("candidateSkills").value.trim();
+
+    if (
+        name === "" ||
+        email === "" ||
+        role === "" ||
+        experience === "" ||
+        skills === ""
+    ) {
+        showError("Please fill all the details.");
+        return;
+    }
+
+    const candidateDetails = { name, email, role, experience, skills };
+
+    try {
+        const payload = await startInterview(candidateDetails);
+        localStorage.setItem("candidateName", name);
+        localStorage.setItem("candidateEmail", email);
+        localStorage.setItem("candidateRole", role);
+        localStorage.setItem("candidateExperience", experience);
+        localStorage.setItem("candidateSkills", skills);
+        localStorage.setItem("interviewSessionId", payload.sessionId);
+        window.location.href = "interview-screen.html";
+    } catch (error) {
+        showError(error.message);
+    }
+});
+</script>
+
+</body>
+</html>
+
+  
+</body>
+</html>

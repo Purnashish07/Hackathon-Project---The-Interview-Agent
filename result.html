@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview-Result</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+      <!-- Result Header -->
+
+    <header class="result-header">
+
+        <h2>AI Interview Agent</h2>
+
+        <p>Interview Completed</p>
+
+    </header>
+
+
+    <!-- Result Section -->
+
+    <main class="result-section">
+
+        <div class="result-box">
+
+            <div class="result-title">
+
+                <div class="success-icon">✓</div>
+
+                <h1>Interview Completed!</h1>
+
+                <p>
+                    Here is your AI-generated interview performance report.
+                </p>
+
+            </div>
+
+     <div class="candidate-summary">
+
+    <div class="candidate-detail">
+        <span>Name</span>
+        <strong id="resultName">-</strong>
+    </div>
+
+    <div class="candidate-detail">
+        <span>Role</span>
+        <strong id="resultRole">-</strong>
+    </div>
+
+    <div class="candidate-detail">
+        <span>Experience</span>
+        <strong id="resultExperience">-</strong>
+    </div>
+
+    <div class="candidate-detail">
+        <span>Skills</span>
+        <strong id="resultSkills">-</strong>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+            <!-- Overall Score -->
+
+            <div class="score-box">
+
+                <p>Overall Score</p>
+
+                <h2 id="overallScore">78<span>/100</span></h2>
+
+                <p class="score-message" id="scoreMessage">
+                    Good performance! Keep practicing to improve further.
+                </p>
+
+            </div>
+
+
+            <!-- Performance -->
+
+            <div class="performance">
+
+                <div class="performance-card">
+
+                    <h3>Technical Skills</h3>
+
+                    <strong id="technicalScore">82%</strong>
+
+                    <p id="technicalSummary">Good understanding of technical concepts.</p>
+
+                </div>
+
+
+                <div class="performance-card">
+
+                    <h3>Communication</h3>
+
+                    <strong id="communicationScore">75%</strong>
+
+                    <p id="communicationSummary">Clear answers with some room for improvement.</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Strengths -->
+
+            <div class="feedback-box">
+
+                <h3>Your Strengths</h3>
+
+                <ul id="strengthList">
+
+                    <li>Good understanding of frontend concepts.</li>
+                    <li>Clear explanation of technical answers.</li>
+                    <li>Good approach towards problem solving.</li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- Improvements -->
+
+            <div class="feedback-box">
+
+                <h3>Areas to Improve</h3>
+
+                <ul id="improvementList">
+
+                    <li>Practice more technical interview questions.</li>
+                    <li>Try to give more detailed examples.</li>
+                    <li>Work on answering difficult questions with confidence.</li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- AI Suggestions -->
+
+            <div class="suggestion-box">
+
+                <h3>AI Suggestions</h3>
+
+                <p>
+                    Keep practicing regularly and focus on the areas
+                    where you received lower scores. Try mock interviews
+                    to improve your confidence and communication.
+                </p>
+
+            </div>
+
+
+            <!-- Buttons -->
+
+            <div class="result-buttons">
+
+                <a href="interview.html" class="retake-btn">
+                    Retake Interview
+                </a>
+
+                <button class="download-btn">
+                    Download Report
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interview</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+      <!-- Interview Header -->
+
+    <header class="interview-header">
+
+        <div class="interview-logo">
+            <h2>AI Interview Agent</h2>
+        </div>
+
+        <div class="question-count">
+            Question <span>1</span> of 8
+        </div>
+
+    </header>
+
+
+    <!-- Interview Section -->
+
+    <main class="interview-section">
+
+        <div class="interview-box">
+
+            <div class="ai-title">
+                <div class="ai-icon">🤖</div>
+
+                <div>
+                    <h3>AI Interviewer</h3>
+                    <p id="candidateInfo">Technical Interview</p>
+                </div>
+            </div>
+
+
+            <!-- AI Question -->
+
+            <div class="question-box">
+
+                <p id="questionText">
+                    Tell me about yourself and your experience
+                    with frontend development.
+                </p>
+
+            </div>
+
+           
+            <!-- Candidate Answer -->
+
+            <div class="answer-area">
+
+                <label>Your Answer</label>
+
+                <textarea
+                    placeholder="Type your answer here..."
+                ></textarea>
+
+                
+            </div>
+
+
+            <!-- Submit Button -->
+
+            <div class="interview-action">
+
+                <button class="submit-answer" id="submitAnswer">
+                    Submit Answer
+                </button>
+
+            </div>
+
+
+            <!-- Progress -->
+
+            <div class="progress-area">
+
+                <div class="progress-text">
+                    <span>Interview Progress</span>
+                    <span id="progressNumber">1 / 8</span>
+                </div>
+
+                <div class="progress-bar">
+
+                    <div class="progress-fill"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
